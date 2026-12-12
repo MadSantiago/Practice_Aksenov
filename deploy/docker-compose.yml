@@ -1,0 +1,31 @@
+name: relqueue
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: release_db
+      POSTGRES_USER: releaser
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-locally}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../sql/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U releaser -d release_db"]
+      interval: 10s
+  relqueue-1:
+    build: {context: .., dockerfile: deploy/Dockerfile}
+    image: relqueue:0.1.0
+    environment: {RELQUEUE_INSTANCE: relqueue-1}
+  relqueue-2:
+    image: relqueue:0.1.0
+    environment: {RELQUEUE_INSTANCE: relqueue-2}
+    depends_on: [relqueue-1]
+  balancer:
+    image: nginx:1.27-alpine
+    ports: ["127.0.0.1:8088:80"]
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [relqueue-1, relqueue-2]
+volumes:
+  pgdata:
