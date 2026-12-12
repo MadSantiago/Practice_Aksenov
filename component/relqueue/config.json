@@ -1,0 +1,23 @@
+{
+  "request_types": ["release", "update", "hotfix", "security"],
+  "allowed_product_licenses": ["EULA-Standard", "EULA-Enterprise", "Apache-2.0", "MIT"],
+  "forbidden_sbom_licenses": ["AGPL-3.0-only", "SSPL-1.0", "GPL-3.0-only", "NOASSERTION", "UNKNOWN"],
+  "trusted_keys": ["K-2026-01", "K-2026-02"],
+  "revoked_keys": ["K-2024-07"],
+  "cvss_escalation": 9.0,
+  "rule_weights": {"R01": 5, "R02": 5, "R03": 5, "R04": 4, "R05": 4, "R06": 5, "R07": 5, "R08": 2, "R09": 3, "R10": 2},
+  "delivery_window_hours": {"security": 4, "hotfix": 8, "update": 24, "release": 48},
+  "channels": {
+    "cdn":    {"server_mbps": 10000, "client_mbps": 100, "rtt_ms": 20, "loss": 0.0005, "streams": 4},
+    "portal": {"server_mbps": 1000,  "client_mbps": 100, "rtt_ms": 60, "loss": 0.001,  "streams": 2}
+  },
+  "delivery_model": {
+    "mss": 1448, "overhead_bytes": 90, "tls_efficiency": 0.9987,
+    "handshake_rtts": 3, "hash_mb_s": 400, "signature_s": 0.005, "mathis_c": 1.22
+  },
+  "priority": {
+    "type_weight": {"security": 50, "hotfix": 40, "update": 20, "release": 10},
+    "cvss_factor": 2.0, "aging_per_day": 1.5, "aging_cap": 15, "sla_days": 2, "sla_bonus": 10
+  },
+  "daily_capacity": 2
+}
