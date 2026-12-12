@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+rootdir: /home/claude/proj/component
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.13.0
+collecting ... collected 30 items
+
+tests/test_relqueue.py::test_semver_compare[1.10.0-1.9.0-1] PASSED       [  3%]
+tests/test_relqueue.py::test_semver_compare[1.9.0-1.10.0--1] PASSED      [  6%]
+tests/test_relqueue.py::test_semver_compare[2.0.0-rc.1-2.0.0--1] PASSED  [ 10%]
+tests/test_relqueue.py::test_semver_compare[2.0.0-2.0.0-0] PASSED        [ 13%]
+tests/test_relqueue.py::test_semver_compare[1.0.0-alpha-1.0.0-alpha.1--1] PASSED [ 16%]
+tests/test_relqueue.py::test_semver_compare[1.0.0-alpha.2-1.0.0-alpha.10--1] PASSED [ 20%]
+tests/test_relqueue.py::test_semver_compare[1.0.0+build5-1.0.0-0] PASSED [ 23%]
+tests/test_relqueue.py::test_semver_rejects_incomplete_version PASSED    [ 26%]
+tests/test_relqueue.py::test_correct_request_is_released PASSED          [ 30%]
+tests/test_relqueue.py::test_failed_tests_return_to_requester PASSED     [ 33%]
+tests/test_relqueue.py::test_unsigned_distribution_is_critical PASSED    [ 36%]
+tests/test_relqueue.py::test_revoked_key_is_rejected PASSED              [ 40%]
+tests/test_relqueue.py::test_bad_checksum_format_is_rejected PASSED      [ 43%]
+tests/test_relqueue.py::test_copyleft_component_blocks_release PASSED    [ 46%]
+tests/test_relqueue.py::test_missing_sbom_is_only_a_remark PASSED        [ 50%]
+tests/test_relqueue.py::test_downgrade_is_forbidden PASSED               [ 53%]
+tests/test_relqueue.py::test_hotfix_must_change_only_patch PASSED        [ 56%]
+tests/test_relqueue.py::test_expired_support_blocks_update PASSED        [ 60%]
+tests/test_relqueue.py::test_expired_support_security_goes_to_approval PASSED [ 63%]
+tests/test_relqueue.py::test_duplicate_detected_on_second_occurrence PASSED [ 66%]
+tests/test_relqueue.py::test_dependency_on_returned_request_gives_remark PASSED [ 70%]
+tests/test_relqueue.py::test_long_delivery_exceeds_window PASSED         [ 73%]
+tests/test_relqueue.py::test_critical_cvss_escalates_to_approval PASSED  [ 76%]
+tests/test_relqueue.py::test_missing_columns_rejected PASSED             [ 80%]
+tests/test_relqueue.py::test_sample_register_decisions PASSED            [ 83%]
+tests/test_relqueue.py::test_queue_puts_security_first_and_plans_two_per_day PASSED [ 86%]
+tests/test_relqueue.py::test_planned_date_skips_weekend PASSED           [ 90%]
+tests/test_relqueue.py::test_delivery_estimate_matches_hand_calculation PASSED [ 93%]
+tests/test_relqueue.py::test_max_clients_is_consistent_with_estimate PASSED [ 96%]
+tests/test_relqueue.py::test_integrity_check_detects_tampering PASSED    [100%]
+
+============================== 30 passed in 0.05s ==============================

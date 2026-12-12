@@ -1,0 +1,165 @@
+{
+ "summary": {
+  "requests_total": 13,
+  "decisions": {
+   "ВЫПУСТИТЬ": 3,
+   "ВЕРНУТЬ ЗАЯВИТЕЛЮ": 7,
+   "ВЫПУСТИТЬ С ЗАМЕЧАНИЕМ": 2,
+   "НА СОГЛАСОВАНИЕ": 1
+  },
+  "findings_by_rule": {
+   "R01": 1,
+   "R02": 1,
+   "R03": 1,
+   "R04": 2,
+   "R05": 1,
+   "R06": 1,
+   "R07": 1,
+   "R08": 1,
+   "R09": 1,
+   "R10": 1
+  },
+  "queued": 6,
+  "queued_size_mb": 10213.0,
+  "average_risk": 3.38
+ },
+ "requests": [
+  {
+   "req_id": "R-1201",
+   "decision": "ВЫПУСТИТЬ",
+   "risk": 0,
+   "rules": []
+  },
+  {
+   "req_id": "R-1202",
+   "decision": "ВЫПУСТИТЬ",
+   "risk": 0,
+   "rules": []
+  },
+  {
+   "req_id": "R-1203",
+   "decision": "ВЫПУСТИТЬ",
+   "risk": 0,
+   "rules": []
+  },
+  {
+   "req_id": "R-1204",
+   "decision": "ВЕРНУТЬ ЗАЯВИТЕЛЮ",
+   "risk": 5,
+   "rules": [
+    "R06"
+   ]
+  },
+  {
+   "req_id": "R-1205",
+   "decision": "ВЕРНУТЬ ЗАЯВИТЕЛЮ",
+   "risk": 5,
+   "rules": [
+    "R02"
+   ]
+  },
+  {
+   "req_id": "R-1206",
+   "decision": "ВЕРНУТЬ ЗАЯВИТЕЛЮ",
+   "risk": 5,
+   "rules": [
+    "R03"
+   ]
+  },
+  {
+   "req_id": "R-1207",
+   "decision": "ВЕРНУТЬ ЗАЯВИТЕЛЮ",
+   "risk": 4,
+   "rules": [
+    "R05"
+   ]
+  },
+  {
+   "req_id": "R-1208",
+   "decision": "ВЕРНУТЬ ЗАЯВИТЕЛЮ",
+   "risk": 4,
+   "rules": [
+    "R04"
+   ]
+  },
+  {
+   "req_id": "R-1209",
+   "decision": "ВЕРНУТЬ ЗАЯВИТЕЛЮ",
+   "risk": 5,
+   "rules": [
+    "R07"
+   ]
+  },
+  {
+   "req_id": "R-1210",
+   "decision": "ВЫПУСТИТЬ С ЗАМЕЧАНИЕМ",
+   "risk": 2,
+   "rules": [
+    "R08"
+   ]
+  },
+  {
+   "req_id": "R-1211",
+   "decision": "НА СОГЛАСОВАНИЕ",
+   "risk": 6,
+   "rules": [
+    "R04",
+    "R10"
+   ]
+  },
+  {
+   "req_id": "R-1212",
+   "decision": "ВЫПУСТИТЬ С ЗАМЕЧАНИЕМ",
+   "risk": 3,
+   "rules": [
+    "R09"
+   ]
+  },
+  {
+   "req_id": "R-1213",
+   "decision": "ВЕРНУТЬ ЗАЯВИТЕЛЮ",
+   "risk": 5,
+   "rules": [
+    "R01"
+   ]
+  }
+ ],
+ "queue": [
+  {
+   "position": 1,
+   "req_id": "R-1202",
+   "planned": "2026-12-07",
+   "hold": false
+  },
+  {
+   "position": 2,
+   "req_id": "R-1211",
+   "planned": "2026-12-07",
+   "hold": true
+  },
+  {
+   "position": 3,
+   "req_id": "R-1203",
+   "planned": "2026-12-08",
+   "hold": false
+  },
+  {
+   "position": 4,
+   "req_id": "R-1212",
+   "planned": "2026-12-08",
+   "hold": false
+  },
+  {
+   "position": 5,
+   "req_id": "R-1201",
+   "planned": "2026-12-09",
+   "hold": false
+  },
+  {
+   "position": 6,
+   "req_id": "R-1210",
+   "planned": "2026-12-09",
+   "hold": false
+  }
+ ]
+}

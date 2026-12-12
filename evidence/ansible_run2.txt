@@ -1,0 +1,40 @@
+
+PLAY [Развёртывание компонента relqueue на сервере выпуска] ********************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Host 'localhost' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.21/reference_appendices/interpreter_discovery.html for more information.
+ok: [localhost]
+
+TASK [Установить системные пакеты] *********************************************
+ok: [localhost]
+
+TASK [Создать системного пользователя сервиса] *********************************
+ok: [localhost]
+
+TASK [Создать каталог входящих артефактов с ограниченным доступом] *************
+ok: [localhost]
+
+TASK [Скопировать исходный код компонента] *************************************
+ok: [localhost]
+
+TASK [Установить компонент в виртуальное окружение] ****************************
+changed: [localhost]
+
+TASK [Проверить работу компонента на учебном реестре] **************************
+ok: [localhost]
+
+TASK [Вывести итог проверки] ***************************************************
+ok: [localhost] => {
+    "msg": [
+        "Заявка   Риск Правила           Решение",
+        "R-1201   0    --               ВЫПУСТИТЬ",
+        "R-1202   0    --               ВЫПУСТИТЬ",
+        "R-1203   0    --               ВЫПУСТИТЬ",
+        "R-1204   5    R06              ВЕРНУТЬ ЗАЯВИТЕЛЮ",
+        "R-1205   5    R02              ВЕРНУТЬ ЗАЯВИТЕЛЮ"
+    ]
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=8    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,12 @@
+$ sudo mkdir -p /srv/archive/2026-12
+$ sudo chown -R root:release /srv/archive && sudo chmod -R 2770 /srv/archive
+$ sudo ls -ld /srv/archive /srv/archive/2026-12
+drwxrws--- 3 root release 4096 Dec 12 09:44 /srv/archive
+drwxrws--- 2 root release 4096 Dec 12 09:44 /srv/archive/2026-12
+$ sudo -u nobody ls /srv/archive
+ls: cannot open directory '/srv/archive': Permission denied
+$ cut -d";" -f5 component/data/sample_requests.csv | tail -n +2 | sort | uniq -c
+      3 hotfix
+      3 release
+      2 security
+      5 update

@@ -1,0 +1,13 @@
+X-Upstream: 127.0.0.1:8081
+{"status": "ok", "instance": "relqueue-1"}
+X-Upstream: 127.0.0.1:8082
+{"status": "ok", "instance": "relqueue-2"}
+X-Upstream: 127.0.0.1:8081
+{"status": "ok", "instance": "relqueue-1"}
+X-Upstream: 127.0.0.1:8082
+{"status": "ok", "instance": "relqueue-2"}
+--- остановка relqueue-2
+200 0.000763s 127.0.0.1:8081
+200 0.000588s 127.0.0.1:8082, 127.0.0.1:8081
+200 0.000507s 127.0.0.1:8081
+200 0.000500s 127.0.0.1:8082, 127.0.0.1:8081

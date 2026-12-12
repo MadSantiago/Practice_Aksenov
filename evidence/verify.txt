@@ -1,0 +1,6 @@
+OK data/artifacts/docflow-4.3.0.bin
+  ожидается: 3f68c40edbb48e095ad183c16dc49cd682419f3923de7d61fe1e9f6966d23d58
+  фактически: 3f68c40edbb48e095ad183c16dc49cd682419f3923de7d61fe1e9f6966d23d58
+FAIL /tmp/tampered.bin
+  ожидается: 3f68c40edbb48e095ad183c16dc49cd682419f3923de7d61fe1e9f6966d23d58
+  фактически: f111ab85ab6313a02577707c6a7a5ad739b9c12c3bb95a26a4f0e7c1794b5245

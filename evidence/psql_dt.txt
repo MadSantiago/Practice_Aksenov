@@ -1,0 +1,15 @@
+             List of relations
+ Schema |     Name      | Type  |  Owner   
+--------+---------------+-------+----------
+ public | artifact      | table | releaser
+ public | check_finding | table | releaser
+ public | customer      | table | releaser
+ public | delivery      | table | releaser
+ public | employee      | table | releaser
+ public | license       | table | releaser
+ public | product       | table | releaser
+ public | queue_entry   | table | releaser
+ public | request       | table | releaser
+ public | signing_key   | table | releaser
+(10 rows)
+
