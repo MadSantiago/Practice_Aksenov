@@ -28,7 +28,8 @@
       ansible.builtin.copy:
         src: ../../component/
         dest: "{{ app_dir }}/src/"
-        mode: "0755"
+        owner: root
+        mode: preserve
 
     - name: Установить компонент в виртуальное окружение
       ansible.builtin.pip:
