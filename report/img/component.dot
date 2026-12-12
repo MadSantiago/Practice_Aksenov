@@ -1,0 +1,13 @@
+digraph C { graph [rankdir=TB, nodesep=0.45, ranksep=0.6, fontname="Liberation Sans", compound=true];
+node [shape=box, style=rounded, fontname="Liberation Sans", fontsize=12]; edge [fontname="Liberation Sans", fontsize=10];
+subgraph cluster_src { label="Источники"; style=dashed; portal [label="Портал заявок\nи CI-конвейер"]; cust [label="Заказчики\n(загрузка обновлений)"]; }
+lb [label="Балансировщик nginx\n(least_conn, проверка отказа)"];
+subgraph cluster_app { label="Компонент relqueue (без хранения состояния)"; style=solid;
+  i1 [label="Экземпляр 1"]; i2 [label="Экземпляр 2"];
+  mods [shape=record, style="", label="{Загрузчик реестра|Модуль правил R01–R10|Оценка времени доставки|Приоритет и очередь}"]; }
+subgraph cluster_data { label="Данные"; db [shape=cylinder, label="PostgreSQL\n(основная)"]; rep [shape=cylinder, style=dashed, label="Реплика PostgreSQL\n(проект)"]; art [shape=folder, label="Хранилище артефактов\nи резервных копий"]; }
+subgraph cluster_ops { label="Эксплуатация (проект)"; style=dashed; mon [label="Prometheus + Grafana"]; k8s [label="Kubernetes\n(при росте нагрузки)"]; }
+portal -> lb [label="POST /check"]; lb -> i1; lb -> i2; i1 -> mods [style=dashed, arrowhead=none]; i2 -> mods [style=dashed, arrowhead=none];
+mods -> db [label="реестр, замечания,\nочередь"]; db -> rep [style=dashed, label="потоковая\nрепликация"]; db -> art [label="pg_dump"];
+art -> cust [label="CDN / портал"]; i1 -> mon [style=dashed, label="метрики"]; mon -> k8s [style=invis];
+}
