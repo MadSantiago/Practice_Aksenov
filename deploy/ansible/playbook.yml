@@ -1,0 +1,47 @@
+- name: Развёртывание компонента relqueue на сервере выпуска
+  hosts: release
+  become: true
+  vars:
+    app_dir: /opt/relqueue
+    app_user: relqueue
+    data_dir: /srv/release/incoming
+  tasks:
+    - name: Установить системные пакеты
+      ansible.builtin.apt:
+        name: [python3, python3-venv]
+        state: present
+
+    - name: Создать системного пользователя сервиса
+      ansible.builtin.user:
+        name: "{{ app_user }}"
+        system: true
+        shell: /usr/sbin/nologin
+
+    - name: Создать каталог входящих артефактов с ограниченным доступом
+      ansible.builtin.file:
+        path: "{{ data_dir }}"
+        state: directory
+        owner: "{{ app_user }}"
+        mode: "0750"
+
+    - name: Скопировать исходный код компонента
+      ansible.builtin.copy:
+        src: ../../component/
+        dest: "{{ app_dir }}/src/"
+        mode: "0755"
+
+    - name: Установить компонент в виртуальное окружение
+      ansible.builtin.pip:
+        name: "{{ app_dir }}/src"
+        virtualenv: "{{ app_dir }}/venv"
+        virtualenv_command: python3 -m venv
+
+    - name: Проверить работу компонента на учебном реестре
+      ansible.builtin.command:
+        cmd: "{{ app_dir }}/venv/bin/relqueue check {{ app_dir }}/src/data/sample_requests.csv --today 2026-12-07 --out /tmp/relqueue-check"
+      register: check_run
+      changed_when: false
+
+    - name: Вывести итог проверки
+      ansible.builtin.debug:
+        msg: "{{ check_run.stdout_lines[:6] }}"
