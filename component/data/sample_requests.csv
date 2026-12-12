@@ -1,0 +1,14 @@
+req_id;product;version;current_version;type;requester;created;due;channel;size_mb;audience;sha256;signer_key;tests;license;sbom;depends_on;cvss;support_until
+R-1201;docflow;4.3.0;4.2.2;release;Разработчик А.;2026-11-27;2026-12-14;cdn;1850;1200;3f68c40edbb48e095ad183c16dc49cd682419f3923de7d61fe1e9f6966d23d58;K-2026-01;passed;EULA-Enterprise;MIT|Apache-2.0|BSD-3-Clause;;;2027-06-30
+R-1202;archiplan;2.8.5;2.8.4;security;Разработчик Б.;2026-12-03;2026-12-08;cdn;120;900;774ab55ad3cfebe9566179280aa86dd8673e7f4d906f824a935596e91f18ed28;K-2026-01;passed;EULA-Standard;MIT|Zlib;;8.1;2026-12-31
+R-1203;scandesk;1.9.1;1.9.0;hotfix;Разработчик В.;2026-12-04;2026-12-11;portal;85;300;49f090fa82b3549490a2bdcf7aadc4815c89b48964ad102fb662f3bde8121470;K-2026-02;passed;EULA-Standard;MIT|Zlib;;;2027-03-31
+R-1204;docflow;4.2.3;4.2.2;hotfix;Разработчик А.;2026-12-01;2026-12-09;cdn;1840;600;e2cb2e534f5916ca24aa5948d1e9f25bbbca40a6e3893cffc65c5a108a18c05e;K-2026-01;failed;EULA-Enterprise;MIT|Apache-2.0|BSD-3-Clause;;;2027-06-30
+R-1205;archiplan;3.0.0;2.8.4;release;Разработчик Б.;2026-11-30;2026-12-18;cdn;2400;700;b9f6e41424b453bbba6b71093d2cfbb583d5d1459f2b51cec7bc323aa52adc74;K-2024-07;passed;EULA-Standard;MIT|Zlib;;;2027-03-31
+R-1206;scandesk;1.10.0;1.9.0;update;Разработчик В.;2026-12-02;2026-12-15;portal;210;300;0c971a20bdf2d7675697eac368820b3e3855b24fb3c8c15d3524bad67e166b72;K-2026-02;passed;EULA-Standard;MIT|AGPL-3.0-only|Zlib;;;2027-03-31
+R-1207;docflow;4.2.1;4.2.2;update;Разработчик А.;2026-12-03;2026-12-10;cdn;1830;500;f3c137af0a1fa9cf48445947fe713582a10355f1237b69e38bdd97a5d2d51189;K-2026-01;passed;EULA-Enterprise;MIT|Apache-2.0|BSD-3-Clause;;;2027-06-30
+R-1208;archiplan;2.9.0;2.8.4;update;Разработчик Б.;2026-12-01;2026-12-12;cdn;2300;400;ac26726a0e1c2e91714892bcb410ee3f7047f1b8e9b7b2086fd4023912526320;K-2026-02;passed;EULA-Standard;MIT|Zlib;;;2026-11-15
+R-1209;docflow;4.3.0;4.2.2;release;Разработчик Г.;2026-12-05;2026-12-14;cdn;1850;1200;3f68c40edbb48e095ad183c16dc49cd682419f3923de7d61fe1e9f6966d23d58;K-2026-01;passed;EULA-Enterprise;MIT|Apache-2.0|BSD-3-Clause;;;2027-06-30
+R-1210;docflow;4.3.1;4.2.2;update;Разработчик А.;2026-12-04;2026-12-16;cdn;640;400;5cede966966c64814cbdd30d5358531172e32c60a4693134ef8a1f23b26b1248;K-2026-01;passed;EULA-Enterprise;MIT|Apache-2.0|BSD-3-Clause;R-1204;;2027-06-30
+R-1211;archiplan;2.8.6;2.8.4;security;Разработчик Б.;2026-12-05;2026-12-08;cdn;118;500;509b5556ffc66fb573c065c2ad159849946daa8b0660608bf70a859e78e6e2d6;K-2026-02;passed;EULA-Standard;MIT|Zlib;;9.4;2026-10-31
+R-1212;archiplan;2.10.0;2.8.4;update;Разработчик Б.;2026-12-02;2026-12-20;portal;7400;1500;65f155b0294c26a20391d12aa03c7af6b2f85fe77651a59b6cdf6b1dbcf95a8f;K-2026-02;passed;EULA-Standard;MIT|Zlib;;;2027-03-31
+R-1213;scandesk;1.9;1.9.0;hotfix;;2026-12-06;2026-12-12;portal;84;200;fc82054508c48b9b7603188fd1dcd3269846037922b16ba878658a4fcc0073e0;K-2026-02;passed;EULA-Standard;MIT|Zlib;;;2027-03-31
